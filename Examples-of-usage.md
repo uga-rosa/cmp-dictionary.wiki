@@ -15,40 +15,21 @@ Next, run following command to get a dictionary file for this plugin (plain text
 aspell -d <lang> dump master | aspell -l <lang> expand > my.dict
 ```
 
-If you only use one language, registering with `*` is useful, and if you want to switch between multiple languages, I recommend using spelllang.
+If you want to switch between multiple languages, I recommend using `switcher` and `spelllang`.
 
 ```lua
-require("cmp_dictionary").setup({
-    dic = {
-        -- If you always use the English dictionary, The following settings are suitable:
-        ["*"] = "/path/to/en.dict",
-        spelllang = {
-            -- If you want to switch between English and German.
-            en = "/path/to/en.dict",
-            de = "/path/to/de.dict",
-        },
-    },
+dict.switcher({
+  spelllang = {
+    en = "/path/to/english.dict",
+    de = "/path/to/germany.dict"
+  },
 })
 ```
 
-To switch between dictionaries registered in spelllang, follow the steps below.
-
-1. Set spelllang to the language you want to use. 
-2. Fire `CmpDictionaryUpdate`.
+To switch between dictionaries, what you need is to set `spelllang`.
 
 ```vim
 :set spelllang=de
-:CmpDictionaryUpdate
-```
-
-It might be useful to have it as a command.
-
-```vim
-command -nargs=1 SwitchLang call s:switch_lang('<args>')
-function! s:switch_lang(lang) abort
-    execute 'set spelllang=' . a:lang
-    CmpDictionaryUpdate
-endfunction
 ```
 
 # Editing files that have fixed keywords (some kind of configuration file, etc.)
@@ -63,12 +44,9 @@ hook_source
 ```
 
 ```lua
-require("cmp_dictionary").setup({
-    dic = {
-        filepath = {
-            -- By using the lua pattern, it supports file names like 'dein.toml' and 'deinlazy.toml'.
-            ["dein.*%.toml"] = "/path/to/dein.dict"
-        },
-    },
+require("cmp_dictionary").switcher({
+  filepath = {
+    ["dein.*%.toml"] = "/path/to/dein.dict"
+  },
 })
 ```
