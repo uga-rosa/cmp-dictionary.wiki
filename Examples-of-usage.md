@@ -15,7 +15,7 @@ Next, run following command to get a dictionary file for this plugin (plain text
 aspell -d <lang> dump master | aspell -l <lang> expand > my.dict
 ```
 
-If you want to switch between multiple languages, I recommend using `switcher` and `spelllang`.
+If you want to switch between multiple languages, I recommend using `switcher`.
 
 ```lua
 dict.switcher({
